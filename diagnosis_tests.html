@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在宅ワーク適性診断</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Zen Maru Gothic', sans-serif;
+            line-height: 1.8;
+            color: #6B5D4F;
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFE8E8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            color: #6B5D4F;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #8B7D6F;
+        }
+
+        .test-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(107, 93, 79, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 3px solid transparent;
+        }
+
+        .test-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(107, 93, 79, 0.15);
+        }
+
+        .test-card.beige {
+            background: linear-gradient(135deg, #F5F1E8 0%, #E8DCC4 100%);
+            border-color: #D4C4A8;
+        }
+
+        .test-card.pink {
+            background: linear-gradient(135deg, #FFE8E8 0%, #FFD4D4 100%);
+            border-color: #FFC0CB;
+        }
+
+        .test-card h2 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #6B5D4F;
+            font-weight: 700;
+        }
+
+        .test-card p {
+            font-size: 1rem;
+            color: #8B7D6F;
+            margin-bottom: 10px;
+        }
+
+        .test-card .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .test-card .target {
+            font-size: 0.9rem;
+            color: #A88F6C;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+
+        .quiz-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .progress-bar {
+            background: white;
+            border-radius: 15px;
+            height: 20px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(107, 93, 79, 0.1);
+        }
+
+        .progress {
+            height: 100%;
+            transition: width 0.3s ease;
+            border-radius: 15px;
+        }
+
+        .progress.beige {
+            background: linear-gradient(90deg, #D4C4A8 0%, #A88F6C 100%);
+        }
+
+        .progress.pink {
+            background: linear-gradient(90deg, #FFC0CB 0%, #C99A9A 100%);
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(107, 93, 79, 0.1);
+            margin-bottom: 30px;
+            animation: slideIn 0.5s ease;
+        }
+
+        .question-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: #6B5D4F;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #A88F6C;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid #E8DCC4;
+            padding: 20px 30px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #6B5D4F;
+            font-weight: 500;
+            font-family: 'Zen Maru Gothic', sans-serif;
+        }
+
+        .option-btn:hover {
+            transform: translateX(10px);
+            border-color: #A88F6C;
+            background: #F5F1E8;
+        }
+
+        .option-btn.pink-theme {
+            border-color: #FFD4D4;
+        }
+
+        .option-btn.pink-theme:hover {
+            border-color: #C99A9A;
+            background: #FFE8E8;
+        }
+
+        .result-container {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 30px rgba(107, 93, 79, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #E8DCC4;
+        }
+
+        .result-header .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .result-header h2 {
+            font-size: 2rem;
+            color: #6B5D4F;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .result-header .type-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #D4C4A8 0%, #A88F6C 100%);
+            color: white;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .result-header .type-badge.pink {
+            background: linear-gradient(135deg, #FFC0CB 0%, #C99A9A 100%);
+        }
+
+        .result-section {
+            margin-bottom: 35px;
+        }
+
+        .result-section h3 {
+            font-size: 1.4rem;
+            color: #6B5D4F;
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-section h3::before {
+            content: '▼';
+            color: #A88F6C;
+        }
+
+        .result-section p, .result-section li {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #6B5D4F;
+            margin-bottom: 10px;
+        }
+
+        .result-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .result-section li {
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .result-section li::before {
+            content: '•';
+            position: absolute;
+            left: 8px;
+            color: #A88F6C;
+            font-weight: bold;
+        }
+
+        .timeline {
+            display: grid;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .timeline-item {
+            background: #F5F1E8;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #A88F6C;
+        }
+
+        .timeline-item.pink-bg {
+            background: #FFE8E8;
+            border-left-color: #C99A9A;
+        }
+
+        .timeline-item h4 {
+            font-size: 1.2rem;
+            color: #6B5D4F;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .message-box {
+            background: linear-gradient(135deg, #FFF8F0 0%, #F5F1E8 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid #D4C4A8;
+            margin-top: 30px;
+        }
+
+        .message-box.pink-bg {
+            background: linear-gradient(135deg, #FFF8F8 0%, #FFE8E8 100%);
+            border-color: #FFC0CB;
+        }
+
+        .message-box h3 {
+            font-size: 1.3rem;
+            color: #6B5D4F;
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .message-box h3::before {
+            content: '💬';
+        }
+
+        .message-box p {
+            line-height: 2;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            font-family: 'Zen Maru Gothic', sans-serif;
+            box-shadow: 0 5px 15px rgba(107, 93, 79, 0.2);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #6B5D4F;
+            border: 3px solid #D4C4A8;
+        }
+
+        .btn-secondary:hover {
+            background: #F5F1E8;
+            transform: translateY(-3px);
+        }
+
+        .back-btn {
+            background: transparent;
+            border: none;
+            color: #8B7D6F;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            font-family: 'Zen Maru Gothic', sans-serif;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            color: #6B5D4F;
+            transform: translateX(-5px);
+        }
+
+        .back-btn::before {
+            content: '← ';
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.6rem;
+            }
+
+            .test-card {
+                padding: 30px 20px;
+            }
+
+            .question-card {
+                padding: 30px 20px;
+            }
+
+            .result-card {
+                padding: 30px 20px;
+            }
+
+            .btn-container {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ 在宅ワーク適性診断 ✨</h1>
+            <p>あなたにぴったりの働き方を見つけよう</p>
+        </div>
+
+        <!-- Test Selection -->
+        <div id="testSelection" class="test-selection">
+            <div class="test-card beige" onclick="startTest(1)">
+                <div class="icon">📊</div>
+                <h2>診断テスト①</h2>
+                <p>たった3分で分かる！<br>あなたの在宅ワーク適性診断</p>
+                <p class="target">対象：全ての方</p>
+            </div>
+
+            <div class="test-card pink" onclick="startTest(2)">
+                <div class="icon">👶</div>
+                <h2>診断テスト②</h2>
+                <p>ママ専用！<br>あなたに最適な在宅ワーク診断</p>
+                <p class="target">対象:ママ（育休中・ワンオペママ等）</p>
+            </div>
+        </div>
+
+        <!-- Quiz Container for Test 1 -->
+        <div id="quiz1" class="quiz-container">
+            <button class="back-btn" onclick="backToSelection()">戻る</button>
+            <div class="progress-bar">
+                <div id="progress1" class="progress beige" style="width: 0%"></div>
+            </div>
+            <div id="questionCard1" class="question-card"></div>
+        </div>
+
+        <!-- Quiz Container for Test 2 -->
+        <div id="quiz2" class="quiz-container">
+            <button class="back-btn" onclick="backToSelection()">戻る</button>
+            <div class="progress-bar">
+                <div id="progress2" class="progress pink" style="width: 0%"></div>
+            </div>
+            <div id="questionCard2" class="question-card"></div>
+        </div>
+
+        <!-- Result Container -->
+        <div id="result" class="result-container">
+            <button class="back-btn" onclick="backToSelection()">最初に戻る</button>
+            <div id="resultCard" class="result-card"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentTest = 0;
+        let currentQuestion = 0;
+        let answers = [];
+
+        // Test 1 Questions and Flow
+        const test1Questions = [
+            {
+                q: "一人で黙々と作業するのは苦にならない？",
+                options: [
+                    { text: "YES", next: 1 },
+                    { text: "NO", next: 2 }
+                ]
+            },
+            {
+                q: "自分でスケジュールを管理して、計画的に動ける？",
+                options: [
+                    { text: "YES", next: 3 },
+                    { text: "NO", next: 4 }
+                ]
+            },
+            {
+                q: "人と話したり、コミュニケーションを取るのが好き？",
+                options: [
+                    { text: "YES", next: 5 },
+                    { text: "NO", next: 6 }
+                ]
+            },
+            {
+                q: "新しいことを学ぶのが好きで、自己投資できる？",
+                options: [
+                    { text: "YES", next: 7 },
+                    { text: "NO", next: 8 }
+                ]
+            },
+            {
+                q: "締め切りがあると、逆にやる気が出るタイプ？",
+                options: [
+                    { text: "YES", next: 9 },
+                    { text: "NO", next: 10 }
+                ]
+            },
+            {
+                q: "オンラインでのやり取りも問題なくできる？",
+                options: [
+                    { text: "YES", next: 11 },
+                    { text: "NO", next: 12 }
+                ]
+            },
+            {
+                q: "家の中で仕事とプライベートを切り替えられそう？",
+                options: [
+                    { text: "YES", next: 13 },
+                    { text: "NO", next: 14 }
+                ]
+            },
+            {
+                q: "収入が不安定でも、自分のペースで働きたい？",
+                options: [
+                    { text: "YES", result: "A" },
+                    { text: "NO", result: "B" }
+                ]
+            },
+            {
+                q: "環境を整えたり、スキルを身につける時間は取れる？",
+                options: [
+                    { text: "YES", result: "B" },
+                    { text: "NO", result: "D" }
+                ]
+            },
+            {
+                q: "PCスキル（Word、Excel、ネット検索など）は基本的にできる？",
+                options: [
+                    { text: "YES", result: "B" },
+                    { text: "NO", result: "C" }
+                ]
+            },
+            {
+                q: "安定収入を確保しながら、副業から始めたい？",
+                options: [
+                    { text: "YES", result: "C" },
+                    { text: "NO", result: "D" }
+                ]
+            },
+            {
+                q: "すでに何かスキルや経験がある？",
+                options: [
+                    { text: "YES", result: "A" },
+                    { text: "NO", result: "B" }
+                ]
+            },
+            {
+                q: "在宅ワークのスキルを学ぶ時間は作れそう？",
+                options: [
+                    { text: "YES", result: "B" },
+                    { text: "NO", result: "C" }
+                ]
+            },
+            {
+                q: "少しずつでも、在宅ワークにチャレンジしてみたい？",
+                options: [
+                    { text: "YES", result: "B" },
+                    { text: "NO", result: "C" }
+                ]
+            },
+            {
+                q: "在宅ワークについて、もっと知りたいと思う？",
+                options: [
+                    { text: "YES", result: "C" },
+                    { text: "NO", result: "D" }
+                ]
+            }
+        ];
+
+        // Test 2 Questions
+        const test2Questions = [
+            {
+                q: "現在の状況を教えてください",
+                options: [
+                    { text: "育休中で、復帰しない予定", next: 1 },
+                    { text: "育休中で、復帰予定", next: 2 },
+                    { text: "すでに働いている（時短・パート含む）", next: 3 },
+                    { text: "現在は働いていない（専業主婦）", next: 4 }
+                ]
+            },
+            {
+                q: "お子さんの年齢は？",
+                options: [
+                    { text: "0〜1歳", next: 5 },
+                    { text: "2〜3歳", next: 6 },
+                    { text: "4歳以上", next: 7 }
+                ]
+            },
+            {
+                q: "一日の自由時間はどれくらい？",
+                options: [
+                    { text: "1時間未満", result: "②復帰予定" },
+                    { text: "1〜2時間", result: "②復帰予定" },
+                    { text: "3時間以上", next: 8 }
+                ]
+            },
+            {
+                q: "家事・育児のサポートは？",
+                options: [
+                    { text: "ほぼワンオペ", next: 9 },
+                    { text: "たまに協力してもらえる", next: 10 },
+                    { text: "しっかりサポートがある", result: "⑤積極挑戦" }
+                ]
+            },
+            {
+                q: "在宅ワークを始めたい理由は？",
+                options: [
+                    { text: "経済的に必要", next: 11 },
+                    { text: "自分の時間・やりがいが欲しい", next: 12 },
+                    { text: "将来のキャリアのため", result: "⑥長期構築" }
+                ]
+            },
+            {
+                q: "育休復帰しない決断の気持ちは？",
+                options: [
+                    { text: "確信している", result: "①復帰しない" },
+                    { text: "まだ迷いがある", result: "⑥慎重検討" }
+                ]
+            },
+            {
+                q: "PCで作業できる時間帯は？",
+                options: [
+                    { text: "子どもの昼寝中・夜のみ", result: "②復帰予定" },
+                    { text: "保育園・幼稚園に通っている", result: "③スキル活用" }
+                ]
+            },
+            {
+                q: "すでに何かスキルや経験はある？",
+                options: [
+                    { text: "YES", result: "③スキル活用" },
+                    { text: "NO", result: "②復帰予定" }
+                ]
+            },
+            {
+                q: "復帰後も副業として続けたい？",
+                options: [
+                    { text: "YES", result: "②復帰予定" },
+                    { text: "NO", next: 13 }
+                ]
+            },
+            {
+                q: "一日の作業可能時間は？",
+                options: [
+                    { text: "1時間未満", result: "④ワンオペ" },
+                    { text: "1〜2時間", result: "④ワンオペ" },
+                    { text: "3時間以上", next: 14 }
+                ]
+            },
+            {
+                q: "収入目標は？",
+                options: [
+                    { text: "月1〜3万円", result: "④ワンオペ" },
+                    { text: "月5〜10万円", result: "⑤積極挑戦" },
+                    { text: "月10万円以上", result: "⑤積極挑戦" }
+                ]
+            },
+            {
+                q: "収入が必要になる時期は？",
+                options: [
+                    { text: "今すぐ", result: "④ワンオペ" },
+                    { text: "3〜6ヶ月後", result: "⑥慎重検討" }
+                ]
+            },
+            {
+                q: "興味のある分野は？",
+                options: [
+                    { text: "クリエイティブ系", result: "⑤積極挑戦" },
+                    { text: "事務・サポート系", result: "④ワンオペ" }
+                ]
+            },
+            {
+                q: "復帰を辞めることも検討している？",
+                options: [
+                    { text: "YES", result: "①復帰しない" },
+                    { text: "NO", result: "②復帰予定" }
+                ]
+            },
+            {
+                q: "ワンオペでも時間管理できる自信は？",
+                options: [
+                    { text: "YES", result: "④ワンオペ" },
+                    { text: "NO", result: "⑥慎重検討" }
+                ]
+            }
+        ];
+
+        function startTest(testNum) {
+            currentTest = testNum;
+            currentQuestion = 0;
+            answers = [];
+            
+            document.getElementById('testSelection').style.display = 'none';
+            
+            if (testNum === 1) {
+                document.getElementById('quiz1').style.display = 'block';
+                showQuestion1(0);
+            } else {
+                document.getElementById('quiz2').style.display = 'block';
+                showQuestion2(0);
+            }
+        }
+
+        function showQuestion1(qIndex) {
+            currentQuestion = qIndex;
+            const question = test1Questions[qIndex];
+            const progress = ((qIndex + 1) / test1Questions.length) * 100;
+            
+            document.getElementById('progress1').style.width = progress + '%';
+            
+            let html = `
+                <span class="question-number">質問 ${qIndex + 1}</span>
+                <h3>${question.q}</h3>
+                <div class="options">
+            `;
+            
+            question.options.forEach((option, index) => {
+                html += `<button class="option-btn" onclick="handleAnswer1(${qIndex}, ${index})">${option.text}</button>`;
+            });
+            
+            html += '</div>';
+            document.getElementById('questionCard1').innerHTML = html;
+        }
+
+        function handleAnswer1(qIndex, optionIndex) {
+            const question = test1Questions[qIndex];
+            const option = question.options[optionIndex];
+            
+            answers.push({ q: qIndex, a: optionIndex });
+            
+            if (option.result) {
+                showResult1(option.result);
+            } else {
+                showQuestion1(option.next);
+            }
+        }
+
+        function showQuestion2(qIndex) {
+            currentQuestion = qIndex;
+            const question = test2Questions[qIndex];
+            const progress = ((qIndex + 1) / test2Questions.length) * 100;
+            
+            document.getElementById('progress2').style.width = progress + '%';
+            
+            let html = `
+                <span class="question-number">質問 ${qIndex + 1}</span>
+                <h3>${question.q}</h3>
+                <div class="options">
+            `;
+            
+            question.options.forEach((option, index) => {
+                html += `<button class="option-btn pink-theme" onclick="handleAnswer2(${qIndex}, ${index})">${option.text}</button>`;
+            });
+            
+            html += '</div>';
+            document.getElementById('questionCard2').innerHTML = html;
+        }
+
+        function handleAnswer2(qIndex, optionIndex) {
+            const question = test2Questions[qIndex];
+            const option = question.options[optionIndex];
+            
+            answers.push({ q: qIndex, a: optionIndex });
+            
+            if (option.result) {
+                showResult2(option.result);
+            } else {
+                showQuestion2(option.next);
+            }
+        }
+
+        function showResult1(type) {
+            document.getElementById('quiz1').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+            
+            const results = {
+                "A": {
+                    icon: "🌟",
+                    title: "今すぐスタート型",
+                    characteristics: [
+                        "自己管理能力が高く、一人で黙々と作業できる",
+                        "学習意欲が高く、新しいことに挑戦するのが好き",
+                        "オンラインコミュニケーションも問題なし",
+                        "すでに何らかのスキルや経験がある"
+                    ],
+                    workstyles: [
+                        "フリーランス（ライター、デザイナー、エンジニアなど）",
+                        "オンライン講師・コーチング",
+                        "クラウドソーシングでの案件受注",
+                        "自分の商品・サービス販売"
+                    ],
+                    timeline: [
+                        { period: "今日", action: "自分のスキルの棚卸しをする" },
+                        { period: "今週", action: "クラウドソーシングサイトに登録する" },
+                        { period: "今月", action: "小さな案件を1つ受注してみる" },
+                        { period: "3ヶ月", action: "月3〜5万円の収入を目指す" }
+                    ],
+                    message: "あなたには在宅ワークの適性がバッチリあります！自信を持って一歩を踏み出してください。最初は小さな一歩でも、続けることで必ず道は開けます。応援しています！"
+                },
+                "B": {
+                    icon: "✨",
+                    title: "準備万端型",
+                    characteristics: [
+                        "計画的に物事を進めるのが得意",
+                        "学ぶ意欲はあるが、少し準備期間が欲しい",
+                        "基本的なPCスキルはある",
+                        "安定を求めつつ、新しいことにも挑戦したい"
+                    ],
+                    workstyles: [
+                        "副業から始める在宅ワーク",
+                        "オンライン事務・データ入力",
+                        "SNS運用代行",
+                        "スキルを身につけてからのフリーランス"
+                    ],
+                    timeline: [
+                        { period: "今週", action: "在宅ワークの種類をリサーチする" },
+                        { period: "1ヶ月", action: "興味のある分野のスキルを学び始める" },
+                        { period: "3ヶ月", action: "実践的な練習・ポートフォリオ作成" },
+                        { period: "6ヶ月", action: "副業として案件獲得を目指す" }
+                    ],
+                    message: "焦らなくて大丈夫！準備をしっかりすることで、後々の成功確率がグンと上がります。あなたのペースで、着実に進んでいきましょう。一緒に頑張りましょうね！"
+                },
+                "C": {
+                    icon: "🌈",
+                    title: "別の道も検討型",
+                    characteristics: [
+                        "コミュニケーションを取るのが好き",
+                        "人と関わる仕事に魅力を感じる",
+                        "完全在宅よりも、柔軟な働き方を求めている",
+                        "安定収入を大切にしたい"
+                    ],
+                    workstyles: [
+                        "オンライン接客・カスタマーサポート",
+                        "SNS運用代行（コミュニケーション重視）",
+                        "オンラインコーチング・相談業",
+                        "コミュニティマネージャー",
+                        "ハイブリッドワーク（在宅+出社の柔軟な働き方）"
+                    ],
+                    timeline: [
+                        { period: "今週", action: "「在宅×人と関わる仕事」をリサーチする" },
+                        { period: "1ヶ月", action: "興味のある分野の情報収集・体験" },
+                        { period: "3ヶ月", action: "小さく始めてみる（副業・短時間から）" },
+                        { period: "6ヶ月", action: "自分に合った在宅ワークスタイルを確立" }
+                    ],
+                    message: "「在宅ワーク＝一人で黙々と作業」だけではありません！オンラインでも人と関わりながら働ける仕事はたくさんあります。あなたのコミュニケーション力は、在宅ワークでも大きな武器になります。まずは「自分に合った在宅ワーク」を知ることから始めましょう。きっと、あなたにぴったりの働き方が見つかります！"
+                },
+                "D": {
+                    icon: "🌸",
+                    title: "じっくり見極め型",
+                    characteristics: [
+                        "慎重派で、じっくり考えてから行動したい",
+                        "環境の変化に時間がかかる",
+                        "安定を重視する",
+                        "自分のペースを大切にしたい"
+                    ],
+                    workstyles: [
+                        "まずは在宅ワークについて知ることから",
+                        "超短時間の案件で試してみる（月1万円から）",
+                        "今の生活を続けながら、少しずつスキルを身につける",
+                        "自分のタイミングで、無理なくスタート"
+                    ],
+                    timeline: [
+                        { period: "今月", action: "在宅ワークの種類を知る（リサーチ・情報収集）" },
+                        { period: "1〜3ヶ月", action: "興味のある分野を見つける" },
+                        { period: "3〜6ヶ月", action: "無料講座や体験で学んでみる" },
+                        { period: "6ヶ月〜", action: "「やってみたい」と思えたらスタート" }
+                    ],
+                    message: "焦らなくていいんです。慎重に考えることは、とても大切なこと。でも、「知ること」にリスクはありません。まずは在宅ワークについて知って、あなたに合うかどうか確かめてみませんか？小さな一歩を踏み出すことで、新しい可能性が見えてきます。あなたのペースで大丈夫。いつでも、あなたの「始めたい」を応援しています。"
+                }
+            };
+            
+            const result = results[type];
+            
+            let html = `
+                <div class="result-header">
+                    <div class="icon">${result.icon}</div>
+                    <h2>あなたは...</h2>
+                    <span class="type-badge">${type}タイプ「${result.title}」</span>
+                </div>
+                
+                <div class="result-section">
+                    <h3>あなたの特徴</h3>
+                    <ul>
+                        ${result.characteristics.map(c => `<li>${c}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="result-section">
+                    <h3>あなたにおすすめの働き方</h3>
+                    <ul>
+                        ${result.workstyles.map(w => `<li>${w}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="result-section">
+                    <h3>あなたが最初にやるべきこと</h3>
+                    <div class="timeline">
+                        ${result.timeline.map(t => `
+                            <div class="timeline-item">
+                                <h4>【${t.period}】</h4>
+                                <p>${t.action}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="message-box">
+                    <h3>メッセージ</h3>
+                    <p>${result.message}</p>
+                </div>
+                
+                <div class="btn-container">
+                    <button class="btn btn-secondary" onclick="backToSelection()">もう一度診断する</button>
+                </div>
+            `;
+            
+            document.getElementById('resultCard').innerHTML = html;
+        }
+
+        function showResult2(type) {
+            document.getElementById('quiz2').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+            
+            const results = {
+                "①復帰しない": {
+                    icon: "🌸",
+                    title: "育休中・復帰しない決意型",
+                    status: [
+                        "育休中で、復帰しない決断をした（または検討中）",
+                        "子どもとの時間を大切にしたい",
+                        "でも、経済的な不安やキャリアの不安もある",
+                        "新しい働き方を模索している"
+                    ],
+                    intro: "私も育休中に「このまま復帰していいのか？」と悩みました。子どもとの時間を優先したい気持ちと、キャリアや収入への不安との間で揺れていました。でも、在宅ワークという選択肢を知って、人生が変わりました。",
+                    timeline: [
+                        { period: "今すぐ", action: "自分の気持ちを整理する（なぜ復帰しないのか、何を大切にしたいのか）／在宅ワークの種類をリサーチする／家族と今後の働き方について話し合う" },
+                        { period: "1ヶ月", action: "興味のある分野を1つ決める／無料・低価格のオンライン講座を受けてみる／ママ向け在宅ワークコミュニティに参加する" },
+                        { period: "3ヶ月", action: "スキルを身につける（ライティング、デザイン、SNS運用など）／簡単な案件を1つ受注してみる／子どもの生活リズムに合わせた作業時間を確立する" },
+                        { period: "6ヶ月", action: "月3〜5万円の収入を目指す／得意分野を見つけて、専門性を高める／将来的な収入アップの計画を立てる" }
+                    ],
+                    message: "私も同じ道を歩みました。不安も、家族への申し訳なさも、「本当にこれでいいのか」という迷いも、全部わかります。でも、今あなたは人生を変える大チャンス。子どもとの時間も、自分のキャリアも、両方を叶えられる働き方があります。一緒に頑張りましょう。あなたは一人じゃありません。"
+                },
+                "②復帰予定": {
+                    icon: "💼",
+                    title: "育休中・復帰予定型",
+                    status: [
+                        "育休中だが、復帰予定がある",
+                        "復帰後も副業として在宅ワークを続けたい",
+                        "今のうちにスキルを身につけておきたい",
+                        "将来的な収入の柱を増やしたい"
+                    ],
+                    intro: null,
+                    timeline: [
+                        { period: "今すぐ", action: "復帰後の生活をシミュレーションする／副業可能な時間を洗い出す（朝活、昼休み、夜など）／会社の副業規定を確認する" },
+                        { period: "1ヶ月", action: "短時間でできる在宅ワークを探す／スキマ時間でできるスキル学習を始める／小さな案件を1つ試してみる" },
+                        { period: "3ヶ月", action: "育休中に月1〜3万円の収入を作る／復帰後も続けられる仕事のスタイルを確立する／クライアントとの信頼関係を築く" },
+                        { period: "6ヶ月（復帰後）", action: "副業として月3〜5万円を安定して稼ぐ／時間管理のコツを掴む／将来的な独立も視野に入れる" }
+                    ],
+                    workstyles: [
+                        "スキマ時間でできるライティング",
+                        "週末に集中してできるデザイン",
+                        "オンライン事務・データ入力",
+                        "SNS運用代行（通勤時間に対応可能）"
+                    ],
+                    message: "復帰後も自分の時間を持ちたい、収入の柱を増やしたいという気持ち、とても素敵です！育休中の今が、スキルを身につける絶好のチャンス。復帰後も無理なく続けられる働き方を、一緒に作っていきましょう。"
+                },
+                "③スキル活用": {
+                    icon: "🌟",
+                    title: "集中作業可能・スキル活用型",
+                    status: [
+                        "子どもが保育園・幼稚園に通っている",
+                        "一日3〜5時間の作業時間が取れる",
+                        "すでに何らかのスキルや経験がある",
+                        "本格的に在宅ワークで稼ぎたい"
+                    ],
+                    intro: null,
+                    timeline: [
+                        { period: "今すぐ", action: "自分のスキル・経験の棚卸し／ポートフォリオ作成開始／クラウドソーシングサイトに登録" },
+                        { period: "1ヶ月", action: "案件を3〜5件受注してみる／得意分野を見極める／単価アップの方法を学ぶ" },
+                        { period: "3ヶ月", action: "月5〜10万円の収入を目指す／継続案件を獲得する／専門性を高める" },
+                        { period: "6ヶ月", action: "月10〜15万円の安定収入／直接契約のクライアントを持つ／将来的な独立・フリーランスを視野に" }
+                    ],
+                    workstyles: [
+                        "Webデザイナー・グラフィックデザイナー",
+                        "Webライター・コピーライター",
+                        "オンライン講師・コーチ",
+                        "SNSマーケティング支援"
+                    ],
+                    message: "あなたは今すぐ始められる準備が整っています！集中できる時間があることは、本当に大きな武器です。あとは一歩を踏み出すだけ。全力でサポートしますので、一緒に夢を叶えましょう！"
+                },
+                "④ワンオペ": {
+                    icon: "🏡",
+                    title: "ワンオペ・コツコツ型",
+                    status: [
+                        "ほぼワンオペで育児・家事をしている",
+                        "作業時間は1〜2時間程度",
+                        "でも、自分の時間・収入が欲しい",
+                        "無理なく続けられる働き方を探している"
+                    ],
+                    intro: null,
+                    timeline: [
+                        { period: "今すぐ", action: "一日のスケジュールを見直す（作業時間の確保）／家族に協力を依頼する（週1回でも）／短時間でできる仕事をリサーチする" },
+                        { period: "1ヶ月", action: "スキマ時間でできるスキル学習／15分〜30分でできる案件を試す／子どもの生活リズムに合わせた働き方を確立" },
+                        { period: "3ヶ月", action: "月1〜3万円の収入を目指す／効率的な作業方法を身につける／継続できる仕事のペースを見つける" },
+                        { period: "6ヶ月", action: "月3〜5万円の安定収入／自分の得意分野を見つける／将来的な時間拡大も視野に" }
+                    ],
+                    workstyles: [
+                        "データ入力・文字起こし（短時間でOK）",
+                        "アンケートモニター・商品レビュー",
+                        "SNS投稿代行（スマホでできる）",
+                        "短文ライティング（500文字程度から）"
+                    ],
+                    message: "ワンオペ育児、本当にお疲れ様です。時間がないことは、決してあなたのせいじゃありません。でも、少しずつでも自分の時間を作ることは、心の余裕につながります。無理せず、あなたのペースで。一緒に頑張りましょう。"
+                },
+                "⑤積極挑戦": {
+                    icon: "🚀",
+                    title: "サポートあり・積極挑戦型",
+                    status: [
+                        "家族のサポートがしっかりある",
+                        "一日3時間以上の作業時間が取れる",
+                        "本気で稼ぎたい、キャリアを築きたい",
+                        "新しいことに挑戦する意欲がある"
+                    ],
+                    intro: null,
+                    timeline: [
+                        { period: "今すぐ", action: "目標月収を設定する（月10万円以上）／本格的にスキルを身につける計画を立てる／投資（講座、ツールなど）も視野に入れる" },
+                        { period: "1ヶ月", action: "有料講座やスクールに参加する／毎日1〜2時間の学習時間を確保／ポートフォリオ・実績作りを始める" },
+                        { period: "3ヶ月", action: "月5〜10万円の収入を達成／専門分野を確立する／高単価案件にチャレンジする" },
+                        { period: "6ヶ月", action: "月10〜20万円の安定収入／フリーランスとして独立を視野に／自分のブランドを確立する" }
+                    ],
+                    workstyles: [
+                        "Webデザイナー・UI/UXデザイナー",
+                        "Webマーケター・SNSコンサル",
+                        "オンライン講師・コーチング",
+                        "動画編集・コンテンツクリエイター"
+                    ],
+                    message: "環境が整っているあなたは、本当にラッキーです！今がチャンスです。本気で取り組めば、半年後には人生が変わります。高い目標を持って、一緒に駆け上がりましょう。全力でサポートします！"
+                },
+                "⑥慎重検討": {
+                    icon: "🌼",
+                    title: "慎重検討・長期キャリア構築型",
+                    status: [
+                        "在宅ワークに興味はあるが、まだ迷いがある",
+                        "じっくり考えてから行動したいタイプ",
+                        "長期的なキャリアを見据えている",
+                        "自分のペースで進めたい"
+                    ],
+                    intro: null,
+                    timeline: [
+                        { period: "今すぐ", action: "在宅ワークについて情報収集する／自分の価値観・優先順位を整理する／家族と将来について話し合う" },
+                        { period: "1ヶ月", action: "興味のある分野を絞る／無料体験や説明会に参加してみる／実際に在宅ワークをしている人の話を聞く" },
+                        { period: "3ヶ月", action: "小さく始めてみる（無理のない範囲で）／自分に合うか見極める／続けられそうなら、少しずつステップアップ" },
+                        { period: "6ヶ月〜1年", action: "自分のペースで収入を作る／長期的なキャリアプランを立てる／焦らず、着実に進む" }
+                    ],
+                    workstyles: [
+                        "まずは超短時間の案件から",
+                        "興味のある分野の学習から始める",
+                        "コミュニティに参加して情報収集",
+                        "自分のタイミングでステップアップ"
+                    ],
+                    message: "焦らなくていいんです。慎重に考えることは、とても大切なこと。でも、「いつか」と思っているだけでは、何も変わりません。小さな一歩でいいので、動き始めてみませんか？あなたのペースで、一緒に進んでいきましょう。"
+                },
+                "⑥長期構築": {
+                    icon: "🌼",
+                    title: "慎重検討・長期キャリア構築型",
+                    status: [
+                        "在宅ワークに興味はあるが、まだ迷いがある",
+                        "じっくり考えてから行動したいタイプ",
+                        "長期的なキャリアを見据えている",
+                        "自分のペースで進めたい"
+                    ],
+                    intro: null,
+                    timeline: [
+                        { period: "今すぐ", action: "在宅ワークについて情報収集する／自分の価値観・優先順位を整理する／家族と将来について話し合う" },
+                        { period: "1ヶ月", action: "興味のある分野を絞る／無料体験や説明会に参加してみる／実際に在宅ワークをしている人の話を聞く" },
+                        { period: "3ヶ月", action: "小さく始めてみる（無理のない範囲で）／自分に合うか見極める／続けられそうなら、少しずつステップアップ" },
+                        { period: "6ヶ月〜1年", action: "自分のペースで収入を作る／長期的なキャリアプランを立てる／焦らず、着実に進む" }
+                    ],
+                    workstyles: [
+                        "まずは超短時間の案件から",
+                        "興味のある分野の学習から始める",
+                        "コミュニティに参加して情報収集",
+                        "自分のタイミングでステップアップ"
+                    ],
+                    message: "焦らなくていいんです。慎重に考えることは、とても大切なこと。でも、「いつか」と思っているだけでは、何も変わりません。小さな一歩でいいので、動き始めてみませんか？あなたのペースで、一緒に進んでいきましょう。"
+                }
+            };
+            
+            const result = results[type];
+            
+            let html = `
+                <div class="result-header">
+                    <div class="icon">${result.icon}</div>
+                    <h2>あなたは...</h2>
+                    <span class="type-badge pink">${result.title}</span>
+                </div>
+                
+                <div class="result-section">
+                    <h3>あなたの現状</h3>
+                    <ul>
+                        ${result.status.map(s => `<li>${s}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            
+            if (result.intro) {
+                html += `
+                    <div class="result-section">
+                        <h3>まさに私（たにさん）と同じ！</h3>
+                        <p>${result.intro}</p>
+                    </div>
+                `;
+            }
+            
+            html += `
+                <div class="result-section">
+                    <h3>あなたの最適プラン</h3>
+                    <div class="timeline">
+                        ${result.timeline.map(t => `
+                            <div class="timeline-item pink-bg">
+                                <h4>【${t.period}】</h4>
+                                <p>${t.action}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            if (result.workstyles) {
+                html += `
+                    <div class="result-section">
+                        <h3>あなたにおすすめの働き方</h3>
+                        <ul>
+                            ${result.workstyles.map(w => `<li>${w}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            html += `
+                <div class="message-box pink-bg">
+                    <h3>メッセージ</h3>
+                    <p>${result.message}</p>
+                </div>
+                
+                <div class="btn-container">
+                    <button class="btn btn-secondary" onclick="backToSelection()">もう一度診断する</button>
+                </div>
+            `;
+            
+            document.getElementById('resultCard').innerHTML = html;
+        }
+
+        function backToSelection() {
+            document.getElementById('quiz1').style.display = 'none';
+            document.getElementById('quiz2').style.display = 'none';
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('testSelection').style.display = 'grid';
+            
+            currentTest = 0;
+            currentQuestion = 0;
+            answers = [];
+        }
+    </script>
+</body>
+</html>
